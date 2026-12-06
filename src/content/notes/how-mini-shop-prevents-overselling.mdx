@@ -1,0 +1,104 @@
+export const meta = {
+  title: "How Mini Shop prevents overselling",
+  summary:
+    "Row locks, reservations, a fixed lock order and CHECK constraints: four layers that let 10 simultaneous orders for 5 units sell exactly 5.",
+  date: "2026-12-07",
+  tags: ["PostgreSQL", "Concurrency", "FastAPI"],
+  draft: true,
+};
+
+## Overview
+
+Mini Shop is the order and inventory backend of a small online shop. Customers browse
+products and place orders; admins manage the catalog, restock, confirm or cancel orders,
+and read sales and inventory reports. The rules that protect stock live in the database,
+and a suite of 33 tests checks them, including under concurrent load.
+
+The API, database and tests are complete. The Next.js storefront has the catalog, cart and
+admin pages; sign-in is the next piece to build.
+
+## Features
+
+- **Catalog:** categories and products with search, pagination and soft delete, so old orders keep their history
+- **Orders:** place, confirm and cancel. Placing an order is idempotent, and cancelling releases the reserved stock
+- **Inventory:** stock is split into on-hand and reserved, with restock and manual adjustment
+- **Stock ledger:** every quantity change is written to an append-only table that a trigger refuses to edit or delete
+- **Audit log:** triggers record each change to categories, products, inventory and orders, with the user who made it
+- **Admin:** dashboard stats, sales and inventory reports
+- **Auth:** JWT bearer tokens with customer and admin roles
+
+## Stack
+
+| Part | Technology |
+|---|---|
+| API | FastAPI, Pydantic v2, SQLAlchemy 2.0 (async), asyncpg |
+| Database | PostgreSQL 16, PL/pgSQL functions and triggers, Alembic |
+| Tests | pytest, pytest-asyncio, httpx |
+| Frontend | Next.js 15, TypeScript, Tailwind CSS, Zustand |
+
+## Architecture
+
+```text
+Next.js storefront
+      │  HTTPS + JWT
+      ▼
+FastAPI   validates input, checks roles, maps errors to 404 / 409
+      │  SELECT app.place_order(...)
+      ▼
+PostgreSQL
+  ├─ place_order / confirm_order / cancel_order   PL/pgSQL, one transaction each
+  ├─ inventory         quantity, reserved, CHECK constraints
+  ├─ stock_movements   append-only ledger, enforced by a trigger
+  └─ audit_logs        filled by triggers
+```
+
+The API stays thin for orders: it validates the request and calls one database function.
+Everything that must happen together (checking stock, reserving it, writing the ledger and
+the order) happens inside that function's transaction.
+
+## How it prevents overselling
+
+Two customers buying the last item at the same moment is the classic way a shop sells
+stock it doesn't have. Mini Shop handles it in four layers:
+
+1. **Row locks.** For each item, `place_order` locks the product's inventory row with
+   `SELECT ... FOR UPDATE` before reading it. A second order for the same product waits
+   until the first one commits, then sees the updated numbers.
+2. **Reserve, then deduct.** Placing an order only increases `reserved`. Stock leaves
+   `quantity` when an admin confirms the order, and cancelling gives the reservation back.
+   Available stock is always `quantity - reserved`.
+3. **Locks in a fixed order.** Items are locked sorted by product ID. Without that, two orders
+   containing the same products in a different order could each hold one lock and wait for
+   the other forever (a deadlock).
+4. **Constraints as the last line.** The table itself rejects bad states:
+   `CHECK (quantity >= 0)` and `CHECK (reserved <= quantity)`. Even a bug in the code
+   can't push stock below zero.
+
+```sql
+-- Inside app.place_order, for each item, sorted by product_id
+SELECT i.quantity - i.reserved, p.price
+INTO v_available, v_price
+FROM app.inventory i
+JOIN app.products p ON p.id = i.product_id
+WHERE i.product_id = v_product_id
+FOR UPDATE OF i;
+
+IF v_available < v_quantity THEN
+    RAISE EXCEPTION 'Insufficient stock for product %', v_product_id;
+END IF;
+```
+
+Each order also carries an **idempotency key** with a unique constraint, so a client that
+retries after a timeout gets the original order back instead of a duplicate.
+
+### The tests that prove it
+
+`test_concurrent_orders_no_overselling` creates a product with 5 units, then sends 10 orders
+for 1 unit each **at the same time**, over separate database connections. It asserts that:
+
+- exactly **5 orders succeed** and 5 fail with "insufficient stock"
+- the inventory ends with `quantity = 5` and `reserved = 5`
+- the ledger holds exactly 5 reservation entries
+
+A second test cancels an order and places a new one for the same stock at the same moment,
+then checks that stock never goes negative and reservations never exceed what's on hand.

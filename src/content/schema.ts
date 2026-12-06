@@ -12,19 +12,16 @@ const yearMonth = z
   .string()
   .regex(/^\d{4}-(0[1-9]|1[0-2])$/, "use YYYY-MM, e.g. 2025-10");
 
-/** A featured project; its MDX body is the case study at /projects/[slug]. */
+/** A featured project card. Cards appear in the order of the data file. */
 export const projectSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string(),
-  /** One line, the outcome rather than the tech. Shown on the card. */
-  tagline: z.string(),
+  /** One or two sentences: what it is. */
+  summary: z.string().max(200),
   /** "web" = large cards first; "beyond" = smaller beyond-web cards. */
   tier: z.enum(["web", "beyond"]),
-  /** Position within its tier, lowest first. */
-  order: z.number().int(),
-  // Optional: personal projects show only what they do and their stack.
+  /** Only for team or competition projects. */
   role: z.string().optional(),
-  period: z.string().optional(), // free text, e.g. "Oct 2026 – present"
-  status: z.enum(["live", "prototype", "in-progress", "completed"]).optional(),
   tags: z.array(z.string()).min(1).max(6),
   award: z.string().optional(),
   links: z
@@ -61,7 +58,7 @@ export const achievementSchema = z.object({
   /** Shown in the "Read more" modal. */
   role: z.array(z.string()).default([]),
   learned: z.array(z.string()).default([]),
-  /** If set, "Read more" opens this case study instead of the modal. */
+  /** If set, "Read more" jumps to that project's card instead of the modal. */
   projectSlug: z.string().optional(),
   link: z.url().optional(),
   image: image.optional(),
@@ -77,7 +74,7 @@ export const noteSchema = z.object({
   draft: z.boolean().default(false),
 });
 
-export type Project = z.infer<typeof projectSchema> & { slug: string };
+export type Project = z.infer<typeof projectSchema>;
 export type Build = z.infer<typeof buildSchema>;
 export type Achievement = z.infer<typeof achievementSchema>;
 export type AchievementCategory = Achievement["category"];

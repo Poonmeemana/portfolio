@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withMDX = createMDX({});
+const withMDX = createMDX({
+  options: {
+    // GitHub Flavored Markdown: tables, strikethrough, task lists.
+    // Plugins are named as strings so Turbopack can load them.
+    remarkPlugins: ["remark-gfm"],
+  },
+});
 
 export default withMDX(nextConfig);

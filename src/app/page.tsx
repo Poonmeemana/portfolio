@@ -7,8 +7,8 @@ import { skills } from "@/content/skills";
 import { getBuilds, getProjects } from "@/lib/content";
 import { site } from "@/lib/site";
 
-export default async function Home() {
-  const projects = await getProjects();
+export default function Home() {
+  const projects = getProjects();
   const webProjects = projects.filter((p) => p.tier === "web");
   const beyondProjects = projects.filter((p) => p.tier === "beyond");
   const builds = getBuilds();

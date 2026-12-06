@@ -44,6 +44,13 @@ body {
   color: var(--text);
 }
 
+/* Show code exactly as typed: no ">=" turning into "≥". */
+code,
+pre,
+kbd {
+  font-variant-ligatures: none;
+}
+
 ::selection {
   background: var(--accent);
   color: var(--bg);

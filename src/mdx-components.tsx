@@ -35,6 +35,21 @@ const components: MDXComponents = {
       {...props}
     />
   ),
+  table: (props) => (
+    <div className="my-6 overflow-x-auto rounded-xl border border-border">
+      <table className="w-full border-collapse text-left text-sm" {...props} />
+    </div>
+  ),
+  th: (props) => (
+    <th
+      className="border-b border-border bg-surface px-4 py-2.5 font-display font-semibold"
+      {...props}
+    />
+  ),
+  td: (props) => (
+    <td className="border-b border-border/60 px-4 py-2.5 align-top text-text/90" {...props} />
+  ),
+  strong: (props) => <strong className="font-semibold text-text" {...props} />,
   blockquote: (props) => (
     <blockquote
       className="my-6 border-l-2 border-accent pl-4 text-muted"
