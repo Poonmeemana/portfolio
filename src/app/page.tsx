@@ -1,10 +1,11 @@
+import { AchievementsGrid } from "@/components/achievements-grid";
 import { CompactProjectCard, FeaturedProjectCard } from "@/components/project-card";
 import { Section } from "@/components/section";
 import { SocialLinks } from "@/components/social-links";
 import { TagList } from "@/components/tag-list";
 import { Todo } from "@/components/todo";
 import { skills } from "@/content/skills";
-import { getBuilds, getProjects } from "@/lib/content";
+import { getAchievements, getBuilds, getProjects } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export default function Home() {
@@ -125,9 +126,9 @@ export default function Home() {
         </dl>
       </Section>
 
-      {/* ---------- Achievements (step 4) ---------- */}
+      {/* ---------- Achievements ---------- */}
       <Section id="achievements" eyebrow="04" title="Achievements">
-        <Todo>achievement grid with filter tabs (step 4)</Todo>
+        <AchievementsGrid items={getAchievements()} />
       </Section>
 
       {/* ---------- About ---------- */}

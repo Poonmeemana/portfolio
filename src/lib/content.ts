@@ -89,7 +89,14 @@ export function getProjects(): Project[] {
 export function getAchievements(): Achievement[] {
   const list = parse(z.array(achievementSchema), rawAchievements, "achievements.ts");
   assertUnique(list.map((a) => a.id), "achievement id");
-  return list.sort((a, b) => b.date.localeCompare(a.date));
+  const projectSlugs = new Set(getProjects().map((p) => p.slug));
+  for (const a of list) {
+    if (a.projectSlug && !projectSlugs.has(a.projectSlug)) {
+      throw new Error(`Achievement ${a.id} links to unknown project: ${a.projectSlug}`);
+    }
+  }
+  // Shown in the order of the data file: strongest first within each tab.
+  return list;
 }
 
 export function getBuilds(): Build[] {

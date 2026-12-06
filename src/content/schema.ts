@@ -8,9 +8,10 @@ const image = z.object({
   alt: z.string().min(1),
 });
 
-const yearMonth = z
+/** "2025-10", or just "2024" when the month isn't known. */
+const yearOrYearMonth = z
   .string()
-  .regex(/^\d{4}-(0[1-9]|1[0-2])$/, "use YYYY-MM, e.g. 2025-10");
+  .regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, "use YYYY-MM or YYYY, e.g. 2025-10");
 
 /** A featured project card. Cards appear in the order of the data file. */
 export const projectSchema = z.object({
@@ -52,7 +53,8 @@ export const achievementSchema = z.object({
   organizer: z.string(),
   /** Context for the reader, e.g. "Top 200 of 3,200 teams". */
   scale: z.string().optional(),
-  date: yearMonth,
+  /** Leave out when unknown rather than guessing. */
+  date: yearOrYearMonth.optional(),
   /** At most two lines on the card: what I did, and the result. */
   summary: z.string().max(180),
   /** Shown in the "Read more" modal. */
