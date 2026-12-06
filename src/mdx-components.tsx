@@ -1,8 +1,10 @@
 import type { MDXComponents } from "mdx/types";
+import { Todo } from "@/components/todo";
 
 // Styles for elements written in case studies and notes.
 // Required by @next/mdx in the App Router.
 const components: MDXComponents = {
+  Todo,
   h2: (props) => (
     <h2
       className="mt-12 mb-4 font-display text-2xl font-bold text-text"

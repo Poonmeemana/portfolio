@@ -23,7 +23,7 @@ function ProjectLinks({ project }: { project: Project }) {
         href={`/projects/${project.slug}`}
         className="text-accent hover:text-accent-strong"
       >
-        Case study <span aria-hidden>→</span>
+        Details <span aria-hidden>→</span>
         <span className="sr-only">: {project.title}</span>
       </Link>
       {external.map((link) => (
