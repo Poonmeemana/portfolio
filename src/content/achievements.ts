@@ -83,6 +83,16 @@ export const achievements: unknown[] = [
     learned: ["Networking and structured cabling", "Crimping RJ45 to the T568B standard", "Working with network tools"],
   },
 
+  {
+    id: "intania-hackcase-2026",
+    title: "Intania Hackcase 2026",
+    category: "tech",
+    organizer: "Faculty of Engineering, Chulalongkorn University",
+    date: "2026",
+    summary:
+      "Intania's training and competition programme in case competitions and hackathons.",
+  },
+
   // ======================= Research =======================
   {
     id: "globe-2024",
@@ -199,6 +209,7 @@ export const achievements: unknown[] = [
     organizer: "TikTok",
     scale: "2K followers · 30K likes",
     summary: "Short videos that teach POSN computer topics.",
+    link: "https://www.tiktok.com/@ocomdiwa",
   },
   {
     id: "wat-ket-quest",

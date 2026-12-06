@@ -3,15 +3,6 @@
 export const projects: unknown[] = [
   // ---------- Web (large cards) ----------
   {
-    slug: "mini-shop",
-    title: "Mini Shop",
-    summary:
-      "Order and inventory backend for an online shop. The stock rules live in PostgreSQL, so 10 orders arriving at once for 5 units sell exactly 5.",
-    tier: "web",
-    tags: ["FastAPI", "PostgreSQL", "PL/pgSQL", "pytest", "Next.js"],
-    links: { repo: "https://github.com/Poonmeemana/mini-shop" },
-  },
-  {
     slug: "mr-cheffy",
     title: "Mr.cheffy",
     summary:
@@ -32,6 +23,15 @@ export const projects: unknown[] = [
     tags: ["Next.js", "FastAPI", "SQL Server", "TanStack"],
     // Update after renaming the repository to inventory-system.
     links: { repo: "https://github.com/Poonmeemana/fastapi" },
+  },
+  {
+    slug: "mini-shop",
+    title: "Mini Shop",
+    summary:
+      "Order and inventory backend for an online shop. The stock rules live in PostgreSQL, so 10 orders arriving at once for 5 units sell exactly 5.",
+    tier: "web",
+    tags: ["FastAPI", "PostgreSQL", "PL/pgSQL", "pytest", "Next.js"],
+    links: { repo: "https://github.com/Poonmeemana/mini-shop" },
   },
 
   // ---------- Beyond the web (smaller cards) ----------

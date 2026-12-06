@@ -144,6 +144,16 @@ export function AchievementsGrid({ items }: { items: Achievement[] }) {
                       Read more <span aria-hidden>→</span>
                       <span className="sr-only">: {item.title}</span>
                     </button>
+                  ) : item.link ? (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent hover:text-accent-strong"
+                    >
+                      Visit <span aria-hidden>↗</span>
+                      <span className="sr-only">: {item.title} (opens in a new tab)</span>
+                    </a>
                   ) : null}
                 </div>
               </div>
