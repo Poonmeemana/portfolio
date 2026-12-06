@@ -7,15 +7,15 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href="/"
-          className="font-display text-lg font-bold tracking-tight text-text hover:text-accent"
+          className="shrink-0 font-display text-lg font-bold tracking-tight text-text hover:text-accent"
         >
           {site.name.split(" ")[0]}
           <span className="text-accent">.</span>
         </Link>
 
-        <nav aria-label="Main">
-          {/* Below sm the list scrolls sideways rather than wrapping. */}
-          <ul className="-mr-2 flex items-center gap-1 overflow-x-auto text-sm">
+        <nav aria-label="Main" className="min-w-0">
+          {/* On narrow screens the list scrolls sideways rather than wrapping. */}
+          <ul className="-mr-2 flex items-center gap-1 overflow-x-auto text-sm [scrollbar-width:none]">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link

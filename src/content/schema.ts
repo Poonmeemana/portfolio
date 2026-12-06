@@ -21,9 +21,10 @@ export const projectSchema = z.object({
   tier: z.enum(["web", "beyond"]),
   /** Position within its tier, lowest first. */
   order: z.number().int(),
-  role: z.string(),
-  period: z.string(), // free text, e.g. "Oct 2026 – present"
-  status: z.enum(["live", "prototype", "in-progress", "completed"]),
+  // Optional: personal projects show only what they do and their stack.
+  role: z.string().optional(),
+  period: z.string().optional(), // free text, e.g. "Oct 2026 – present"
+  status: z.enum(["live", "prototype", "in-progress", "completed"]).optional(),
   tags: z.array(z.string()).min(1).max(6),
   award: z.string().optional(),
   links: z
