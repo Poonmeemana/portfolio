@@ -1,18 +1,15 @@
 import { AchievementsGrid } from "@/components/achievements-grid";
-import { CompactProjectCard, FeaturedProjectCard } from "@/components/project-card";
+import { ProjectCard } from "@/components/project-card";
 import { Section } from "@/components/section";
+import { SkillGrid } from "@/components/skill-grid";
 import { SocialLinks } from "@/components/social-links";
-import { TagList } from "@/components/tag-list";
 import { Todo } from "@/components/todo";
 import { skills } from "@/content/skills";
-import { getAchievements, getBuilds, getProjects } from "@/lib/content";
+import { getAchievements, getProjects } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export default function Home() {
   const projects = getProjects();
-  const webProjects = projects.filter((p) => p.tier === "web");
-  const beyondProjects = projects.filter((p) => p.tier === "beyond");
-  const builds = getBuilds();
 
   return (
     <>
@@ -64,75 +61,32 @@ export default function Home() {
 
       {/* ---------- Featured projects ---------- */}
       <Section id="projects" eyebrow="01" title="Featured projects">
-        <div className="flex flex-col gap-8">
-          {webProjects.map((project, i) => (
-            <FeaturedProjectCard
-              key={project.slug}
-              project={project}
-              flip={i % 2 === 1}
-              priority={i === 0}
-            />
-          ))}
-        </div>
-
-        <h3 className="mt-16 mb-6 font-display text-xl font-bold text-muted">
-          Beyond the web
-        </h3>
-        <div className="grid gap-6 md:grid-cols-2">
-          {beyondProjects.map((project) => (
-            <CompactProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
-      </Section>
-
-      {/* ---------- Other builds ---------- */}
-      <Section id="builds" eyebrow="02" title="Other builds">
-        <div className="grid gap-6 md:grid-cols-2">
-          {builds.map((build) => (
-            <article
-              key={build.title}
-              className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-6"
-            >
-              <h3 className="font-display text-lg font-bold">{build.title}</h3>
-              <p className="text-sm leading-6 text-text/90">{build.summary}</p>
-              <TagList tags={build.tags} label={`${build.title} tech stack`} />
-              {build.link && (
-                <a
-                  href={build.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto pt-2 text-sm font-medium text-muted hover:text-text"
-                >
-                  Code <span aria-hidden>↗</span>
-                  <span className="sr-only">: {build.title} (opens in a new tab)</span>
-                </a>
-              )}
-            </article>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project, i) => (
+            <ProjectCard key={project.slug} project={project} priority={i === 0} />
           ))}
         </div>
       </Section>
 
       {/* ---------- Skills ---------- */}
-      <Section id="skills" eyebrow="03" title="Skills">
-        <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      <Section id="skills" eyebrow="02" title="Skills">
+        <div className="flex flex-col gap-10">
           {skills.map(({ group, items }) => (
             <div key={group}>
-              <dt className="mb-3 font-display font-bold">{group}</dt>
-              <dd>
-                <TagList tags={items} label={group} />
-              </dd>
+              <h3 className="mb-4 font-display font-bold">{group}</h3>
+              <SkillGrid items={items} label={group} />
             </div>
           ))}
-        </dl>
+        </div>
       </Section>
 
       {/* ---------- Achievements ---------- */}
-      <Section id="achievements" eyebrow="04" title="Achievements">
+      <Section id="achievements" eyebrow="03" title="Achievements">
         <AchievementsGrid items={getAchievements()} />
       </Section>
 
       {/* ---------- About ---------- */}
-      <Section id="about" eyebrow="05" title="About">
+      <Section id="about" eyebrow="04" title="About">
         <div className="max-w-2xl space-y-4 leading-7 text-text/90">
           <Todo>origin story: how you started coding and what hooked you</Todo>
           <p>
@@ -146,7 +100,7 @@ export default function Home() {
       </Section>
 
       {/* ---------- Contact ---------- */}
-      <Section id="contact" eyebrow="06" title="Get in touch">
+      <Section id="contact" eyebrow="05" title="Get in touch">
         <div className="rounded-2xl border border-border bg-surface p-8 sm:p-10">
           <p className="max-w-xl text-lg leading-8 text-text/90">
             Have an opportunity, a project idea, or a question about something I

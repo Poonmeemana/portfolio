@@ -43,15 +43,6 @@ export const achievements: unknown[] = [
     ],
   },
   {
-    id: "borntodev-devlab-4",
-    title: "BorntoDev DevLab 4",
-    category: "tech",
-    badge: "Rank 61 / 68,686",
-    organizer: "BorntoDev",
-    date: "2025-05",
-    summary: "Open online programming challenge, solved in C++ and Python.",
-  },
-  {
     id: "bangmod-hackathon-2024",
     title: "Bangmod Hackathon 2024",
     category: "tech",
@@ -59,18 +50,13 @@ export const achievements: unknown[] = [
     organizer: "KMUTT Computer Engineering",
     scale: "Teams of 3",
     date: "2024-10",
-    summary: "Team programming contest in C, including reverse-engineering problems.",
-    learned: ["C programming", "Designing a solution before coding", "Reverse-engineering problems"],
-  },
-  {
-    id: "bebras-2024",
-    title: "Bebras Computational Thinking Challenge 2024",
-    category: "tech",
-    badge: "Best in School",
-    organizer: "KMITL School of IT",
-    scale: "96 points, senior division",
-    date: "2024",
-    summary: "International computational-thinking challenge; top score in my school.",
+    summary:
+      "Team programming contest in C, including reverse-engineering problems.",
+    learned: [
+      "C programming",
+      "Designing a solution before coding",
+      "Reverse-engineering problems",
+    ],
   },
   {
     id: "cnic-2025",
@@ -80,7 +66,11 @@ export const achievements: unknown[] = [
     date: "2025-02",
     summary:
       "Built network infrastructure against the clock: UTP cabling, RJ45 to T568B, and wiring to a plan.",
-    learned: ["Networking and structured cabling", "Crimping RJ45 to the T568B standard", "Working with network tools"],
+    learned: [
+      "Networking and structured cabling",
+      "Crimping RJ45 to the T568B standard",
+      "Working with network tools",
+    ],
   },
 
   {
@@ -103,7 +93,11 @@ export const achievements: unknown[] = [
     date: "2024",
     summary:
       "Measured our school's trees to estimate stored carbon (it fell 1,081 kg from 2022 to 2024), then ran a campaign to raise it.",
-    role: ["Collected tree measurements", "Ran awareness activities", "Planted trees at school"],
+    role: [
+      "Collected tree measurements",
+      "Ran awareness activities",
+      "Planted trees at school",
+    ],
     learned: [
       "The research process, end to end",
       "Estimating biomass with allometric equations",
@@ -131,47 +125,14 @@ export const achievements: unknown[] = [
     organizer: "KMITL Electronics Engineering",
     scale: "1 of 33 teams selected nationwide",
     date: "2025-02",
-    summary: "GreenFlow: a microbial fuel cell that uses bacteria to turn waste into electricity.",
-    role: ["Designed how the system works", "Modelled the device in Blender", "Presented the project"],
-    learned: ["Research skills", "3D modelling", "Communication"],
-  },
-  {
-    id: "nat-math-2024",
-    title: "National Academic Skills Competition 2024, Mathematics",
-    category: "research",
-    badge: "Silver Medal",
-    organizer: "Provincial selection round",
-    date: "2024",
-    summary: "Mathematics, upper secondary level.",
-  },
-  {
-    id: "phayao-science-week-2024",
-    title: "Science & Mathematics Quiz, Science Week 2024",
-    category: "research",
-    badge: "Silver Medal",
-    organizer: "University of Phayao, Faculty of Science",
-    scale: "Teams of 3",
-    date: "2024-08",
-    summary: "Team science and mathematics competition, upper secondary level.",
-  },
-  {
-    id: "math-day-2025",
-    title: "MATH DAY 2025",
-    category: "research",
-    badge: "2nd Runner-Up",
-    organizer: "Chiang Mai Rajabhat University",
-    date: "2025-01",
-    summary: "Mathematics and statistics quiz competition, upper secondary level.",
-  },
-  {
-    id: "math-project-text-to-tone",
-    title: "Mathematics Project Competition",
-    category: "research",
-    organizer: "Mathematical Association of Thailand",
     summary:
-      "Encoded text as musical tones with a geometric sequence of frequencies, and decoded it with the Fourier transform.",
-    role: ["Wrote the project content", "Helped build the Python GUI with Tkinter"],
-    learned: ["Python", "The Fourier transform", "Running a project from idea to presentation"],
+      "GreenFlow: a microbial fuel cell that uses bacteria to turn waste into electricity.",
+    role: [
+      "Designed how the system works",
+      "Modelled the device in Blender",
+      "Presented the project",
+    ],
+    learned: ["Research skills", "3D modelling", "Communication"],
   },
 
   // ======================= Leadership =======================
@@ -182,7 +143,8 @@ export const achievements: unknown[] = [
     badge: "Won both",
     organizer: "Dara Academy",
     date: "2024",
-    summary: "Led my house's esports team and cheer team. Both took first place.",
+    summary:
+      "Led my house's esports team and cheer team. Both took first place.",
     learned: [
       "Leading a team",
       "Working with teachers and students together",
@@ -197,7 +159,11 @@ export const achievements: unknown[] = [
     organizer: "Dara Academy",
     summary:
       "Ran prep sessions for juniors aiming for POSN Camp 1: wrote worksheets and planned what to teach.",
-    learned: ["Responsibility for other people's results", "Managing time", "Explaining clearly"],
+    learned: [
+      "Responsibility for other people's results",
+      "Managing time",
+      "Explaining clearly",
+    ],
   },
 
   // ======================= Community =======================
@@ -210,32 +176,5 @@ export const achievements: unknown[] = [
     scale: "2K followers · 30K likes",
     summary: "Short videos that teach POSN computer topics.",
     link: "https://www.tiktok.com/@ocomdiwa",
-  },
-  {
-    id: "wat-ket-quest",
-    title: "Module of Inquiry Innovation Showcase",
-    category: "community",
-    badge: "Gold Award",
-    organizer: "Dara Academy",
-    summary:
-      "Wat Ket Quest: a points-based web app that gets residents and local government teams solving neighbourhood problems together.",
-    role: ["Designed the features", "Designed the interface"],
-    learned: ["Gathering feedback in the community", "Turning real problems into product features"],
-  },
-  {
-    id: "firebreak-doi-suthep",
-    title: "Firebreak Volunteer, Doi Suthep–Pui National Park",
-    category: "community",
-    organizer: "Phu Ping Forest Fire Control Station",
-    date: "2025-03",
-    summary:
-      "Cleared firebreaks with forest-fire officers in the dry season, to stop wildfires spreading.",
-  },
-  {
-    id: "flood-relief-chiang-rai",
-    title: "Flood Relief, Chiang Rai",
-    category: "community",
-    organizer: "Dara Academy",
-    summary: "Donated money and supplies to schools and communities hit by the floods.",
   },
 ];

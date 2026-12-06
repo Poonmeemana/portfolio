@@ -5,16 +5,13 @@ import type { ComponentType } from "react";
 import { z } from "zod";
 import {
   achievementSchema,
-  buildSchema,
   noteSchema,
   projectSchema,
   type Achievement,
-  type Build,
   type Note,
   type Project,
 } from "@/content/schema";
 import { achievements as rawAchievements } from "@/content/achievements";
-import { builds as rawBuilds } from "@/content/builds";
 import { projects as rawProjects } from "@/content/projects";
 
 // Every MDX note exports `meta` (validated below) and a default component
@@ -69,7 +66,7 @@ export async function getNoteSlugs(): Promise<string[]> {
   return (await getNotes()).map((note) => note.slug);
 }
 
-// ---------- Projects, achievements and other builds (plain data files) ----------
+// ---------- Projects and achievements (plain data files) ----------
 
 function assertUnique(values: string[], what: string) {
   const seen = new Set<string>();
@@ -97,8 +94,4 @@ export function getAchievements(): Achievement[] {
   }
   // Shown in the order of the data file: strongest first within each tab.
   return list;
-}
-
-export function getBuilds(): Build[] {
-  return parse(z.array(buildSchema), rawBuilds, "builds.ts");
 }

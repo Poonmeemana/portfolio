@@ -19,8 +19,6 @@ export const projectSchema = z.object({
   title: z.string(),
   /** One or two sentences: what it is. */
   summary: z.string().max(200),
-  /** "web" = large cards first; "beyond" = smaller beyond-web cards. */
-  tier: z.enum(["web", "beyond"]),
   /** Only for team or competition projects. */
   role: z.string().optional(),
   tags: z.array(z.string()).min(1).max(6),
@@ -33,14 +31,6 @@ export const projectSchema = z.object({
     })
     .default({}),
   image: image.optional(),
-});
-
-/** A smaller project shown in "Other builds"; no case study page. */
-export const buildSchema = z.object({
-  title: z.string(),
-  summary: z.string(),
-  tags: z.array(z.string()).min(1).max(4),
-  link: z.url().optional(),
 });
 
 /** One card in the Achievements grid. */
@@ -77,7 +67,6 @@ export const noteSchema = z.object({
 });
 
 export type Project = z.infer<typeof projectSchema>;
-export type Build = z.infer<typeof buildSchema>;
 export type Achievement = z.infer<typeof achievementSchema>;
 export type AchievementCategory = Achievement["category"];
 export type Note = z.infer<typeof noteSchema> & { slug: string };

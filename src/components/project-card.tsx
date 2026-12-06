@@ -17,11 +17,7 @@ function ProjectLinks({ project }: { project: Project }) {
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className={
-            i === 0
-              ? "text-accent hover:text-accent-strong"
-              : "text-muted hover:text-text"
-          }
+          className={i === 0 ? "text-accent hover:text-accent-strong" : "text-muted hover:text-text"}
         >
           {link.label} <span aria-hidden>↗</span>
           <span className="sr-only">: {project.title} (opens in a new tab)</span>
@@ -31,44 +27,8 @@ function ProjectLinks({ project }: { project: Project }) {
   );
 }
 
-/** Large two-column card for the web projects; image side alternates. */
-export function FeaturedProjectCard({
-  project,
-  flip,
-  priority,
-}: {
-  project: Project;
-  flip: boolean;
-  priority?: boolean;
-}) {
-  return (
-    <article
-      id={project.slug}
-      className="grid scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-accent/40 md:grid-cols-2"
-    >
-      <Media
-        image={project.image}
-        title={project.title}
-        sizes="(min-width: 768px) 50vw, 100vw"
-        priority={priority}
-        className={`aspect-video md:aspect-auto md:min-h-64 ${flip ? "md:order-2" : ""}`}
-      />
-      <div className="flex flex-col gap-4 p-6 sm:p-8">
-        <h3 className="font-display text-2xl font-bold tracking-tight">
-          {project.title}
-        </h3>
-        <p className="leading-7 text-text/90">{project.summary}</p>
-        <TagList tags={project.tags} label={`${project.title} tech stack`} />
-        <div className="mt-auto pt-2">
-          <ProjectLinks project={project} />
-        </div>
-      </div>
-    </article>
-  );
-}
-
-/** Smaller card for the beyond-web projects. */
-export function CompactProjectCard({ project }: { project: Project }) {
+/** Project card: image on top, then award, title, summary, role, tags, links. */
+export function ProjectCard({ project, priority }: { project: Project; priority?: boolean }) {
   return (
     <article
       id={project.slug}
@@ -77,8 +37,9 @@ export function CompactProjectCard({ project }: { project: Project }) {
       <Media
         image={project.image}
         title={project.title}
-        sizes="(min-width: 768px) 50vw, 100vw"
-        className="aspect-[16/8]"
+        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+        priority={priority}
+        className="aspect-[16/9]"
       />
       <div className="flex flex-1 flex-col gap-3 p-6">
         {project.award && (
@@ -86,9 +47,7 @@ export function CompactProjectCard({ project }: { project: Project }) {
             {project.award}
           </p>
         )}
-        <h3 className="font-display text-xl font-bold tracking-tight">
-          {project.title}
-        </h3>
+        <h3 className="font-display text-xl font-bold tracking-tight">{project.title}</h3>
         <p className="text-sm leading-6 text-text/90">{project.summary}</p>
         {project.role && <p className="text-sm text-muted">{project.role}</p>}
         <TagList tags={project.tags} label={`${project.title} tech stack`} />
