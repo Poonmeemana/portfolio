@@ -151,6 +151,14 @@ function tableToGallery(table: Element): Element | null {
 /** Tidies README-style HTML for the site and checks every image exists. */
 function tidy(file: string) {
   return () => (tree: Root) => {
+    // <!-- notes --> left in a file never reach the page.
+    visit(tree, "comment", (_node, index, parent) => {
+      if (parent && index !== undefined) {
+        parent.children.splice(index, 1);
+        return index;
+      }
+    });
+
     visit(tree, "element", (node: Element, index, parent) => {
       if (node.tagName !== "table" || !parent || index === undefined) return;
       const gallery = tableToGallery(node);
