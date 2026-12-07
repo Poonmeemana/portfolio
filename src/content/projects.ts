@@ -64,8 +64,8 @@ export const projects: unknown[] = [
     },
   },
   {
-    slug: "sound-to-words",
-    title: "Sound to Words",
+    slug: "melody-cipher",
+    title: "Melody Cipher",
     role: "Solo developer",
     summary:
       "Encodes text as musical tones and decodes the recording back into text, using frequencies from a geometric sequence and the Fourier transform.",
@@ -75,7 +75,7 @@ export const projects: unknown[] = [
     },
     image: {
       src: "/images/soundtoword.png",
-      alt: "Sound to Words desktop app with buttons to decode, stop and reset the message",
+      alt: "Melody Cipher desktop app with buttons to decode, stop and reset the message",
       position: "top",
     },
   },
