@@ -6,7 +6,7 @@ export const site = {
   school: "CEDT, Chulalongkorn University",
   url: "https://meemana-kongngoen.dev",
   description:
-    "Meemana Kongngoen (Poon): full-stack developer and CEDT student at Chulalongkorn University. Projects, case studies and notes.",
+    "Meemana Kongngoen (Poon): full-stack developer and CEDT student at Chulalongkorn University. Projects and achievements.",
   email: "poonmeemana@gmail.com",
   links: {
     github: "https://github.com/Poonmeemana",
@@ -15,10 +15,10 @@ export const site = {
   },
 } as const;
 
+// Tabs in the header, one page each.
 export const nav = [
-  { label: "Projects", href: "/#projects" },
-  { label: "Achievements", href: "/#achievements" },
-  { label: "Notes", href: "/notes" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "Achievements", href: "/achievements" },
+  { label: "About", href: "/about" },
 ] as const;

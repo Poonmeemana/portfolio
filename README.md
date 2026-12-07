@@ -6,7 +6,7 @@ Personal portfolio of Meemana Kongngoen (Poon), full-stack developer and CEDT st
 
 - Next.js 16 (App Router, static prerendering), React 19, TypeScript
 - Tailwind CSS 4
-- MDX for notes; all content validated by Zod
+- All content validated by Zod
 
 ## Run locally
 
@@ -22,9 +22,9 @@ All content lives in `src/content/` and is checked against `src/content/schema.t
 
 | What | Where | How to add |
 |---|---|---|
-| Featured project | `projects.ts` | Add an object: title, one or two sentences, tags, GitHub link |
-| Other builds | `builds.ts` | Add an object to the array |
-| Achievement card | `achievements.ts` | Add an object to the array |
-| Note | `notes/<slug>.mdx` | Export `meta` with title, summary, date. `draft: true` hides it in production. |
+| Project | `projects.ts` | Add an object: title, one or two sentences, tags, GitHub link. Cards follow the file order; the first three show on Home. |
+| Achievement | `achievements.ts` | Add an object. Cards follow the file order; the first three show on Home. |
+| Skill | `skills.ts` | Add `{ name, icon }`; `icon` is a file name in `public/skills/` (Devicon). |
+| Photo | `public/images/...` | Set `image: { src, alt }` on a project or achievement. |
 
-Files starting with `_` are ignored.
+Pages: `/` Home, `/projects`, `/achievements`, `/about`.

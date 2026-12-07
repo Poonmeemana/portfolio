@@ -1,12 +1,10 @@
-// Achievement cards, shown in this order within each tab: strongest first.
+// Achievement cards, shown in this order: strongest first.
 // Checked against achievementSchema in ./schema.ts.
 // Rules: a `badge` only for a real result; `date` left out when unknown.
 export const achievements: unknown[] = [
-  // ======================= Tech =======================
   {
     id: "coding-thailand-2025",
     title: "National Coding & AI Competition 2025",
-    category: "tech",
     badge: "Honorable Mention",
     organizer: "depa · Coding Thailand 2025",
     scale: "National final: top 200 of 3,200 teams",
@@ -14,11 +12,14 @@ export const achievements: unknown[] = [
     summary:
       "ForestGuard: forest sensors that detect illegal logging by sound and alert rangers in real time.",
     projectSlug: "forestguard",
+    image: {
+      src: "/images/national-coding-thailand.jpg",
+      alt: "The ForestGuard booth at the National Coding & AI Competition final, with a TV crew filming",
+    },
   },
   {
     id: "young-ios-2025",
     title: "Young iOS Developer Hackathon 2025",
-    category: "tech",
     badge: "National Finalist (Top 20)",
     organizer: "Mahidol University ICT · Apple Education",
     scale: "1 of 4 teams from the North",
@@ -26,11 +27,15 @@ export const achievements: unknown[] = [
     summary:
       "XBEAT: an iOS app that paces your steps and breathing on a run. I was the team's sole developer.",
     projectSlug: "xbeat",
+    image: {
+      src: "/images/young-ios-developer.png",
+      alt: "Students coding on laptops at the Young iOS Developer Hackathon",
+      position: "50% 30%",
+    },
   },
   {
     id: "posn-camp-2",
     title: "POSN Computer Olympiad, Camp 2",
-    category: "tech",
     badge: "Camp 2",
     organizer: "POSN · Chiang Mai University",
     date: "2025-03",
@@ -41,11 +46,15 @@ export const achievements: unknown[] = [
       "Camp 2 (Mar–Apr 2025): Big-O, the STL, graphs, shortest paths, dynamic programming, divide and conquer",
       "Breaking a problem down before writing code",
     ],
+    image: {
+      src: "/images/posn-camp-2.png",
+      alt: "Students working on laptops at POSN Computer Olympiad Camp 2",
+      position: "50% 45%",
+    },
   },
   {
     id: "bangmod-hackathon-2024",
     title: "Bangmod Hackathon 2024",
-    category: "tech",
     badge: "Rank 48 / 283",
     organizer: "KMUTT Computer Engineering",
     scale: "Teams of 3",
@@ -57,11 +66,14 @@ export const achievements: unknown[] = [
       "Designing a solution before coding",
       "Reverse-engineering problems",
     ],
+    image: {
+      src: "/images/bangmod-hackathon.png",
+      alt: "Bangmod Hackathon 2024 certificate from KMUTT Computer Engineering",
+    },
   },
   {
     id: "cnic-2025",
     title: "Computer Network Infrastructure Challenge 2025",
-    category: "tech",
     organizer: "CMU Computer Engineering · Interlink",
     date: "2025-02",
     summary:
@@ -71,23 +83,29 @@ export const achievements: unknown[] = [
       "Crimping RJ45 to the T568B standard",
       "Working with network tools",
     ],
+    image: {
+      src: "/images/computer-network.png",
+      alt: "Two students terminating network cables on a patch panel at the Computer Network Infrastructure Challenge",
+    },
   },
 
   {
     id: "intania-hackcase-2026",
     title: "Intania Hackcase 2026",
-    category: "tech",
     organizer: "Faculty of Engineering, Chulalongkorn University",
     date: "2026",
     summary:
       "Intania's training and competition programme in case competitions and hackathons.",
+    image: {
+      src: "/images/intania-hackcase.jpg",
+      alt: "Presenting roof-material data on stage at Intania Hackcase 2026",
+      position: "50% 62%",
+    },
   },
 
-  // ======================= Research =======================
   {
     id: "globe-2024",
     title: "GLOBE Student Challenge Award 2024",
-    category: "research",
     badge: "National Outstanding Award",
     organizer: "IPST · GLOBE Thailand",
     date: "2024",
@@ -103,11 +121,15 @@ export const achievements: unknown[] = [
       "Estimating biomass with allometric equations",
       "Public speaking",
     ],
+    image: {
+      src: "/images/globe-student.png",
+      alt: "Presenting a climate-change lesson to a class for the GLOBE project",
+      position: "50% 30%",
+    },
   },
   {
     id: "coconut-husk-paper",
     title: "Valorization of Coconut Husk via Silanization for CO₂ Capture",
-    category: "research",
     organizer: "Kasetsart University, Materials Engineering",
     scale: "Co-author · paper under review",
     date: "2024-05",
@@ -117,11 +139,15 @@ export const achievements: unknown[] = [
       "The full research cycle: planning experiments, making materials, analysing and interpreting results, writing for publication",
       "Reading research papers in English",
     ],
+    image: {
+      src: "/images/Valorization-coconut.png",
+      alt: "Receiving a certificate in front of the coconut-husk carbon dioxide capture research slide",
+      position: "50% 30%",
+    },
   },
   {
     id: "energ-up-2025",
     title: "EnerG UP: Clean Energy Innovation",
-    category: "research",
     organizer: "KMITL Electronics Engineering",
     scale: "1 of 33 teams selected nationwide",
     date: "2025-02",
@@ -133,13 +159,16 @@ export const achievements: unknown[] = [
       "Presented the project",
     ],
     learned: ["Research skills", "3D modelling", "Communication"],
+    image: {
+      src: "/images/energ-up.png",
+      alt: "The EnerG UP team presenting their clean energy idea",
+      position: "50% 30%",
+    },
   },
 
-  // ======================= Leadership =======================
   {
     id: "sports-day-2024",
     title: "Sports Day 2024: Head of Esports and Cheer",
-    category: "leadership",
     badge: "Won both",
     organizer: "Dara Academy",
     date: "2024",
@@ -151,11 +180,15 @@ export const achievements: unknown[] = [
       "Managing time",
       "Solving problems on the spot",
     ],
+    image: {
+      src: "/images/sportday.png",
+      alt: "Holding the Sports Day trophy with the green team, and cheering on the field",
+      position: "50% 30%",
+    },
   },
   {
     id: "posn-tutoring",
     title: "Tutor for POSN Camp 1 Preparation",
-    category: "leadership",
     organizer: "Dara Academy",
     summary:
       "Ran prep sessions for juniors aiming for POSN Camp 1: wrote worksheets and planned what to teach.",
@@ -164,17 +197,24 @@ export const achievements: unknown[] = [
       "Managing time",
       "Explaining clearly",
     ],
+    image: {
+      src: "/images/tutor-posn.png",
+      alt: "A study session in a school library with students preparing for POSN Camp 1",
+    },
   },
 
-  // ======================= Community =======================
   {
     id: "ocomdiwa-tiktok",
     title: "OCOMDIWA on TikTok",
-    category: "community",
     badge: "390K views",
     organizer: "TikTok",
-    scale: "2K followers · 30K likes",
+    scale: "1.9K followers · 29K likes",
     summary: "Short videos that teach POSN computer topics.",
     link: "https://www.tiktok.com/@ocomdiwa",
+    image: {
+      src: "/images/ocomdiwa-tiktok.jpeg",
+      alt: "The OCOMDIWA TikTok profile with pinned POSN practice-question videos",
+      position: "top",
+    },
   },
 ];

@@ -4,8 +4,10 @@ import { z } from "zod";
 // fails the build with a message naming the file and the field.
 
 const image = z.object({
-  src: z.string(), // path under /public, e.g. /images/projects/mini-shop.webp
+  src: z.string(), // path under /public, e.g. /images/xbeat.png
   alt: z.string().min(1),
+  /** Which part stays visible when the card crops it (CSS object-position), e.g. "top". */
+  position: z.string().optional(),
 });
 
 /** "2025-10", or just "2024" when the month isn't known. */
@@ -37,7 +39,6 @@ export const projectSchema = z.object({
 export const achievementSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string(),
-  category: z.enum(["tech", "research", "leadership", "community"]),
   /** Only for a real result, e.g. "Honorable Mention", "Rank 48 / 283". */
   badge: z.string().optional(),
   organizer: z.string(),
@@ -50,23 +51,11 @@ export const achievementSchema = z.object({
   /** Shown in the "Read more" modal. */
   role: z.array(z.string()).default([]),
   learned: z.array(z.string()).default([]),
-  /** If set, "Read more" jumps to that project's card instead of the modal. */
+  /** If set, the details dialog links to that project's card. */
   projectSlug: z.string().optional(),
   link: z.url().optional(),
   image: image.optional(),
 });
 
-/** A note at /notes/[slug]. */
-export const noteSchema = z.object({
-  title: z.string(),
-  summary: z.string(),
-  date: z.iso.date(), // YYYY-MM-DD
-  tags: z.array(z.string()).default([]),
-  /** Drafts show in `npm run dev` only. */
-  draft: z.boolean().default(false),
-});
-
 export type Project = z.infer<typeof projectSchema>;
 export type Achievement = z.infer<typeof achievementSchema>;
-export type AchievementCategory = Achievement["category"];
-export type Note = z.infer<typeof noteSchema> & { slug: string };

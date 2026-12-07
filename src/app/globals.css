@@ -5,15 +5,15 @@
   overriding these variables under a [data-theme="light"] selector.
 */
 :root {
-  --bg: #0b1120; /* page background, deep navy */
-  --surface: #111a2e; /* cards */
-  --surface-2: #17233d; /* hovered cards, inputs */
-  --border: #22304d;
-  --text: #e6edf7; /* body text */
-  --muted: #94a3b8; /* secondary text */
-  --accent: #2dd4bf; /* teal: links, badges, focus */
-  --accent-strong: #5eead4;
-  --accent-soft: rgb(45 212 191 / 0.12); /* badge background */
+  --bg: #08090d; /* page background, near black */
+  --surface: #10121a; /* cards */
+  --surface-2: #171a24; /* hovered cards, image placeholders */
+  --border: #242836;
+  --text: #f3f1ec; /* body text, warm white */
+  --muted: #9d9ba6; /* secondary text */
+  --accent: #ff8a3d; /* orange: headings, badges, links, focus */
+  --accent-strong: #ffad73;
+  --accent-soft: rgb(255 138 61 / 0.1);
 }
 
 @theme inline {
@@ -27,8 +27,8 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
 
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-instrument-sans);
+  --font-display: var(--font-bricolage);
   --font-mono: var(--font-jetbrains-mono);
 }
 
@@ -36,7 +36,7 @@ html {
   color-scheme: dark;
   scroll-behavior: smooth;
   /* Keep anchored sections clear of the sticky header. */
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -73,3 +73,118 @@ kbd {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* "Read more" details written in Markdown (src/content/detail/*.md). */
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: rgb(243 241 236 / 0.9);
+}
+.detail h3 {
+  margin-top: 1.25rem;
+  font-family: var(--font-bricolage);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--accent);
+}
+.detail h4 {
+  margin-top: 0.75rem;
+  font-family: var(--font-bricolage);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.detail strong,
+.detail b {
+  font-weight: 650;
+  color: var(--text);
+}
+.detail a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.detail a:hover {
+  color: var(--accent-strong);
+}
+.detail ul,
+.detail ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-left: 1.25rem;
+}
+.detail ul { list-style: disc; }
+.detail ol { list-style: decimal; }
+.detail li::marker { color: var(--accent); }
+.detail hr {
+  margin: 0.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.detail code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--surface-2);
+  font-family: var(--font-jetbrains-mono);
+  font-size: 0.9em;
+}
+.detail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+/* Videos keep their shape: portrait phone recordings stay narrow. */
+.detail video {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  margin-inline: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #000;
+}
+/* Image tables from READMEs become a gallery of figures. */
+.detail .gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem 1.25rem;
+}
+.detail .gallery[data-cols="3"],
+.detail .gallery[data-cols="4"],
+.detail .gallery[data-cols="5"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+}
+.detail figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.detail figure br { display: none; }
+.detail .gallery-title { font-weight: 650; color: var(--text); }
+.detail .gallery-caption { font-size: 0.875rem; color: var(--muted); }
+/* Plain tables (no images). */
+.detail table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.detail th,
+.detail td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.detail th { color: var(--text); font-weight: 650; }

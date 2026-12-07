@@ -1,33 +1,14 @@
 import "server-only";
-import fs from "node:fs";
-import path from "node:path";
-import type { ComponentType } from "react";
 import { z } from "zod";
 import {
   achievementSchema,
-  noteSchema,
   projectSchema,
   type Achievement,
-  type Note,
   type Project,
 } from "@/content/schema";
 import { achievements as rawAchievements } from "@/content/achievements";
 import { projects as rawProjects } from "@/content/projects";
-
-// Every MDX note exports `meta` (validated below) and a default component
-// (its body). The file name is the slug.
-type MdxModule = { meta: unknown; default: ComponentType };
-
-const contentDir = path.join(process.cwd(), "src", "content");
-
-function slugsIn(folder: "notes"): string[] {
-  const dir = path.join(contentDir, folder);
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((file) => file.endsWith(".mdx") && !file.startsWith("_"))
-    .map((file) => file.replace(/\.mdx$/, ""));
-}
+import { unmatchedDetailFiles } from "@/lib/detail";
 
 function parse<T>(schema: z.ZodType<T>, data: unknown, where: string): T {
   const result = schema.safeParse(data);
@@ -35,35 +16,6 @@ function parse<T>(schema: z.ZodType<T>, data: unknown, where: string): T {
     throw new Error(`Invalid content in ${where}:\n${z.prettifyError(result.error)}`);
   }
   return result.data;
-}
-
-// ---------- Notes ----------
-
-const showDrafts = process.env.NODE_ENV !== "production";
-
-async function loadNote(slug: string) {
-  const mod: MdxModule = await import(`@/content/notes/${slug}.mdx`);
-  const meta = parse(noteSchema, mod.meta, `notes/${slug}.mdx`);
-  return { note: { ...meta, slug } satisfies Note, Body: mod.default };
-}
-
-export async function getNotes(): Promise<Note[]> {
-  const loaded = await Promise.all(slugsIn("notes").map(loadNote));
-  return loaded
-    .map((entry) => entry.note)
-    .filter((note) => showDrafts || !note.draft)
-    .sort((a, b) => b.date.localeCompare(a.date));
-}
-
-export async function getNote(slug: string) {
-  if (!slugsIn("notes").includes(slug)) return null;
-  const loaded = await loadNote(slug);
-  if (loaded.note.draft && !showDrafts) return null;
-  return loaded;
-}
-
-export async function getNoteSlugs(): Promise<string[]> {
-  return (await getNotes()).map((note) => note.slug);
 }
 
 // ---------- Projects and achievements (plain data files) ----------
@@ -92,6 +44,13 @@ export function getAchievements(): Achievement[] {
       throw new Error(`Achievement ${a.id} links to unknown project: ${a.projectSlug}`);
     }
   }
-  // Shown in the order of the data file: strongest first within each tab.
+  // A details file must be named after a card, or it would silently never show.
+  const stray = unmatchedDetailFiles([...projectSlugs, ...list.map((a) => a.id)]);
+  if (stray.length > 0) {
+    throw new Error(
+      `No card matches src/content/detail/${stray.join(", ")}. Name each file after a project slug or achievement id.`,
+    );
+  }
+  // Shown in the order of the data file: strongest first.
   return list;
 }

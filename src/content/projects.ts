@@ -7,10 +7,15 @@ export const projects: unknown[] = [
     title: "Mr.cheffy",
     summary:
       "Pick the ingredients you have and it ranks recipes by how well they match, or asks an AI to write a new one.",
-    tags: ["React", "Express", "MongoDB", "LLM API"],
+    tags: ["React", "Express", "MongoDB", "LLM API", "TanStack"],
     links: {
       live: "https://mr-cheffy.vercel.app",
       repo: "https://github.com/Poonmeemana/Mr.cheffy",
+    },
+    image: {
+      src: "/images/mr-cheffy.png",
+      alt: "Mr.cheffy: ingredient search with Find Recipe and Create with AI buttons, above recipe cards",
+      position: "top",
     },
   },
   {
@@ -21,24 +26,11 @@ export const projects: unknown[] = [
     tags: ["Next.js", "FastAPI", "SQL Server", "TanStack"],
     // Update after renaming the repository to inventory-system.
     links: { repo: "https://github.com/Poonmeemana/fastapi" },
-  },
-  {
-    slug: "mini-shop",
-    title: "Mini Shop",
-    summary:
-      "Order and inventory backend for an online shop. The stock rules live in PostgreSQL, so 10 orders arriving at once for 5 units sell exactly 5.",
-    tags: ["FastAPI", "PostgreSQL", "PL/pgSQL", "pytest", "Next.js"],
-    links: { repo: "https://github.com/Poonmeemana/mini-shop" },
-  },
-  {
-    slug: "forestguard",
-    title: "ForestGuard",
-    summary:
-      "Solar-powered forest sensors that recognise chainsaw sounds on the device (97.09% accuracy) and alert rangers on LINE over a LoRa network.",
-    role: "Built the sensor node: AI model, circuit and firmware",
-    award: "Honorable Mention · National Coding & AI Competition 2025",
-    tags: ["Edge Impulse", "Arduino C++", "LoRa", "ESP32"],
-    links: { repo: "https://github.com/Poonmeemana/ForestGuard" },
+    image: {
+      src: "/images/inventory-system.png",
+      alt: "Inventory System dashboard: product count, stock value and low-stock alerts above a product table",
+      position: "top",
+    },
   },
   {
     slug: "xbeat",
@@ -46,9 +38,28 @@ export const projects: unknown[] = [
     summary:
       "iOS app that splits a run into segments with a target cadence and breathing ratio, then guides you with a metronome.",
     role: "Sole developer; teammates handled research and the pitch",
-    award: "National finalist (Top 20) · Young iOS Developer Hackathon 2025",
+    //award: "National finalist (Top 20) · Young iOS Developer Hackathon 2025",
     tags: ["Swift", "SwiftUI", "Figma"],
     links: { repo: "https://github.com/Poonmeemana/XBEAT" },
+    image: {
+      src: "/images/xbeat.png",
+      alt: "XBEAT iOS app: a running plan split into segments with cadence and breathing ratio",
+      position: "50% 12%",
+    },
+  },
+  {
+    slug: "forestguard",
+    title: "ForestGuard",
+    summary:
+      "Solar-powered forest sensors that recognise chainsaw sounds on the device (97.09% accuracy) and alert rangers on LINE over a LoRa network.",
+    role: "Built the sensor node: AI model, circuit and firmware",
+    //award: "Honorable Mention · National Coding & AI Competition 2025",
+    tags: ["Edge Impulse", "Arduino C++", "LoRa", "ESP32"],
+    links: { repo: "https://github.com/Poonmeemana/ForestGuard" },
+    image: {
+      src: "/images/forest-guard.png",
+      alt: "ForestGuard solar-powered sensor node with its circuit box open, and a LINE alert reading “Chainsaw detected”",
+    },
   },
   {
     slug: "sound-to-words",
@@ -56,6 +67,13 @@ export const projects: unknown[] = [
     summary:
       "Encodes text as musical tones and decodes the recording back into text, using frequencies from a geometric sequence and the Fourier transform.",
     tags: ["Python", "Tkinter", "Signal processing"],
-    links: { repo: "https://github.com/Poonmeemana/sound-to-words-fourrier-transform" },
+    links: {
+      repo: "https://github.com/Poonmeemana/sound-to-words-fourrier-transform",
+    },
+    image: {
+      src: "/images/soundtoword.png",
+      alt: "Sound to Words desktop app with buttons to decode, stop and reset the message",
+      position: "top",
+    },
   },
 ];
