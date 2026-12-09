@@ -21,7 +21,7 @@ export function SkillGrid({ items, label }: { items: Skill[]; label: string }) {
         >
           {skill.icon ? (
             <Image
-              src={`/skills/${skill.icon}.svg`}
+              src={`/skills/${skill.icon.includes(".") ? skill.icon : `${skill.icon}.svg`}`}
               alt=""
               width={40}
               height={40}

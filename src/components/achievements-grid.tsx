@@ -8,8 +8,14 @@ import { ReadMore } from "./read-more";
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-/** "2025-10" → "Oct 2025", "2024" → "2024". */
-function formatDate(date: string) {
+/** "2025-10" → "Oct 2025", "2024" → "2024", "2024-03/2024-05" → "Mar – May 2024". */
+function formatDate(date: string): string {
+  const [from, to] = date.split("/");
+  if (to) {
+    const [fromYear, fromMonth] = from.split("-");
+    const start = to.startsWith(fromYear) ? months[Number(fromMonth) - 1] : formatDate(from);
+    return `${start} – ${formatDate(to)}`;
+  }
   const [year, month] = date.split("-");
   return month ? `${months[Number(month) - 1]} ${year}` : year;
 }

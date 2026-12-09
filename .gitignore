@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Copied from src/content/detail/images when pages render
 /public/detail/
+
+.vercel
+.env*

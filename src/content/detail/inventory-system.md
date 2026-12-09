@@ -33,45 +33,53 @@
 
 ---
 
-## 📸 Preview
+## Preview
 
 <table>
   <tr>
-    <td width="50%">
+    <td>
       <b>Products dashboard</b><br/>
       <img src="images/inventory-system/products-dashboard.png" alt="Products dashboard: total products, stock value and low-stock count above a searchable product table (Thai interface)" />
     </td>
-    <td width="50%">
+  </tr>
+  <tr>
+    <td>
       <b>Add / edit product</b><br/>
       <img src="images/inventory-system/product-form.png" alt="Edit product form with name, SKU, category, supplier, price, quantity and reorder level (Thai interface)" />
     </td>
   </tr>
   <tr>
-    <td width="50%">
+    <td>
       <b>Receive / issue stock</b><br/>
       <img src="images/inventory-system/stock-dialog.png" alt="Issue stock dialog showing 8 units left, the quantity to issue and an optional reason (Thai interface)" />
     </td>
-    <td width="50%">
+  </tr>
+  <tr>
+    <td>
       <b>Stock movement history</b><br/>
       <img src="images/inventory-system/movement-history.png" alt="Stock movement history for one product: each receive and issue with time, change, balance and reason (Thai interface)" />
     </td>
   </tr>
   <tr>
-    <td width="50%">
+    <td>
       <b>Report: low stock</b><br/>
       <img src="images/inventory-system/report-low-stock.png" alt="Low stock report listing products below their reorder level and how many units are missing (Thai interface)" />
     </td>
-    <td width="50%">
+  </tr>
+  <tr>
+    <td>
       <b>Report: inventory value by category</b><br/>
       <img src="images/inventory-system/report-value-by-category.png" alt="Inventory value by category with bar charts showing each category's share of the total (Thai interface)" />
     </td>
   </tr>
   <tr>
-    <td width="50%">
+    <td>
       <b>Report: top issued per category</b><br/>
       <img src="images/inventory-system/report-top-issued.png" alt="Top issued products in each category over the last 30 days, top 3 shown (Thai interface)" />
     </td>
-    <td width="50%">
+  </tr>
+  <tr>
+    <td>
       <b>Public catalog</b><br/>
       <img src="images/inventory-system/public-catalog.png" alt="Public catalog page with category filters and product cards showing price and stock status (Thai interface)" />
     </td>

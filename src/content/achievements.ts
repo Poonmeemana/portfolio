@@ -7,10 +7,10 @@ export const achievements: unknown[] = [
     title: "National Coding & AI Competition 2025",
     badge: "Honorable Mention",
     organizer: "depa · Coding Thailand 2025",
-    scale: "National final: top 200 of 3,200 teams",
+    scale: "Selected as one of 200 teams out of 3,200",
     date: "2025-10",
     summary:
-      "ForestGuard: forest sensors that detect illegal logging by sound and alert rangers in real time.",
+      "receiving prize money and scholarships worth more than 100,000 baht",
     projectSlug: "forestguard",
     image: {
       src: "/images/national-coding-thailand.jpg",
@@ -20,7 +20,7 @@ export const achievements: unknown[] = [
   {
     id: "young-ios-2025",
     title: "Young iOS Developer Hackathon 2025",
-    badge: "National Finalist (Top 20)",
+    badge: "National Finalist",
     organizer: "Mahidol University ICT · Apple Education",
     scale: "1 of 4 teams from the North",
     date: "2025-04",
@@ -55,16 +55,16 @@ export const achievements: unknown[] = [
   {
     id: "bangmod-hackathon-2024",
     title: "Bangmod Hackathon 2024",
-    badge: "Rank 48 / 283",
+    badge: "Rank 30 / 283",
     organizer: "KMUTT Computer Engineering",
     scale: "Teams of 3",
     date: "2024-10",
     summary:
-      "Team programming contest in C, including reverse-engineering problems.",
+      "A team programming contest where we solved algorithmic problems in C++",
     learned: [
-      "C programming",
+      "C++ programming",
       "Designing a solution before coding",
-      "Reverse-engineering problems",
+      "Data Structure and Algorithms",
     ],
     image: {
       src: "/images/bangmod-hackathon.png",
@@ -72,8 +72,23 @@ export const achievements: unknown[] = [
     },
   },
   {
+    id: "intania-hackcase-2026",
+    title: "Intania Hackcase 2026",
+    badge: "Finalist",
+    organizer: "Faculty of Engineering, Chulalongkorn University",
+    date: "2026",
+    summary:
+      "Intania's training and competition programme in case competitions and hackathons.",
+    image: {
+      src: "/images/intania-hackcase.jpg",
+      alt: "Presenting roof-material data on stage at Intania Hackcase 2026",
+      position: "50% 62%",
+    },
+  },
+  {
     id: "cnic-2025",
     title: "Computer Network Infrastructure Challenge 2025",
+    badge: "Finalist",
     organizer: "CMU Computer Engineering · Interlink",
     date: "2025-02",
     summary:
@@ -88,18 +103,22 @@ export const achievements: unknown[] = [
       alt: "Two students terminating network cables on a patch panel at the Computer Network Infrastructure Challenge",
     },
   },
-
   {
-    id: "intania-hackcase-2026",
-    title: "Intania Hackcase 2026",
-    organizer: "Faculty of Engineering, Chulalongkorn University",
-    date: "2026",
+    id: "coconut-husk-paper",
+    title: "Research Training Program in Advanced Materials",
+    organizer: "Kasetsart University, Materials Engineering",
+    scale: "Co-author · paper under review",
+    date: "2024-05",
     summary:
-      "Intania's training and competition programme in case competitions and hackathons.",
+      "Research placement in advanced materials: turning coconut husk into a material that captures CO₂.",
+    learned: [
+      "The full research cycle: planning experiments, making materials, analysing and interpreting results, writing for publication",
+      "Reading research papers in English",
+    ],
     image: {
-      src: "/images/intania-hackcase.jpg",
-      alt: "Presenting roof-material data on stage at Intania Hackcase 2026",
-      position: "50% 62%",
+      src: "/images/Valorization-coconut.png",
+      alt: "Receiving a certificate in front of the coconut-husk carbon dioxide capture research slide",
+      position: "50% 30%",
     },
   },
 
@@ -128,26 +147,9 @@ export const achievements: unknown[] = [
     },
   },
   {
-    id: "coconut-husk-paper",
-    title: "Valorization of Coconut Husk via Silanization for CO₂ Capture",
-    organizer: "Kasetsart University, Materials Engineering",
-    scale: "Co-author · paper under review",
-    date: "2024-05",
-    summary:
-      "Research placement in advanced materials: turning coconut husk into a material that captures CO₂.",
-    learned: [
-      "The full research cycle: planning experiments, making materials, analysing and interpreting results, writing for publication",
-      "Reading research papers in English",
-    ],
-    image: {
-      src: "/images/Valorization-coconut.png",
-      alt: "Receiving a certificate in front of the coconut-husk carbon dioxide capture research slide",
-      position: "50% 30%",
-    },
-  },
-  {
     id: "energ-up-2025",
     title: "EnerG UP: Clean Energy Innovation",
+    badge: "Finalist",
     organizer: "KMITL Electronics Engineering",
     scale: "1 of 33 teams selected nationwide",
     date: "2025-02",
@@ -165,25 +167,75 @@ export const achievements: unknown[] = [
       position: "50% 30%",
     },
   },
+  {
+    id: "genwit-season-2",
+    title: "Genwit Season 2",
+    badge: "Top 36 Teams",
+    organizer: "Workpoint TV",
+    scale: "Reached the final 36 teams",
+    summary:
+      "Made the final 36 teams of Genwit (อัจฉริยะพันธุ์ใหม่) Season 2, a TV quiz show on the Workpoint channel.",
+    image: {
+      src: "/images/genwit.png",
+      alt: "Poon, circled in red, with teammates in school uniform at the Genwit 2 audition",
+      position: "50% 40%",
+    },
+  },
+  {
+    id: "borntodev-devlab-4",
+    title: "DevLab 4 Open Access Program",
+    badge: "Rank 61 / 68,686",
+    organizer: "BorntoDev",
+    scale: "61st of 68,686 participants",
+    date: "2025-03",
+    summary: "Programming practice in C++ and Python on BorntoDev's DevLab.",
+    image: {
+      src: "/images/devlab.png",
+      alt: "BorntoDev DevLab 4 certificate of participation, rank 61 of 68,686",
+    },
+  },
 
   {
-    id: "sports-day-2024",
-    title: "Sports Day 2024: Head of Esports and Cheer",
-    badge: "Won both",
-    organizer: "Dara Academy",
+    id: "nat-math-2024",
+    title: "National Academic Test (NAT) 2024: Mathematics",
+    badge: "Silver Medal",
+    organizer: "NAT · Royal Princess Trophy",
+    scale: "Upper secondary level · provincial selection round",
     date: "2024",
     summary:
-      "Led my house's esports team and cheer team. Both took first place.",
-    learned: [
-      "Leading a team",
-      "Working with teachers and students together",
-      "Managing time",
-      "Solving problems on the spot",
-    ],
+      "Silver medal certificate in mathematics in the provincial selection round of the national academic competition.",
     image: {
-      src: "/images/sportday.png",
-      alt: "Holding the Sports Day trophy with the green team, and cheering on the field",
-      position: "50% 30%",
+      src: "/images/nat.png",
+      alt: "Silver medal certificate in mathematics, National Academic Test 2024",
+    },
+  },
+  {
+    id: "math-day-2025",
+    title: "MATH DAY 2025",
+    badge: "2nd Runner-up",
+    organizer: "Chiang Mai Rajabhat University, Mathematics and Statistics",
+    scale: "Upper secondary level",
+    date: "2025-01",
+    summary:
+      "Mathematics and statistics problem-solving contest, upper secondary level.",
+    image: {
+      src: "/images/mathday.png",
+      alt: "MATH DAY 2025 certificate: second runner-up in the mathematics and statistics contest",
+    },
+  },
+
+  {
+    id: "ocomdiwa-tiktok",
+    title: "OCOMDIWA on TikTok",
+    badge: "390K views",
+    organizer: "TikTok",
+    scale: "1.9K followers · 29K likes",
+    summary: "Short videos that teach POSN computer topics.",
+    link: "https://www.tiktok.com/@ocomdiwa",
+    image: {
+      src: "/images/ocomdiwa-tiktok.jpeg",
+      alt: "The OCOMDIWA TikTok profile with pinned POSN practice-question videos",
+      position: "top",
     },
   },
   {
@@ -202,19 +254,38 @@ export const achievements: unknown[] = [
       alt: "A study session in a school library with students preparing for POSN Camp 1",
     },
   },
-
   {
-    id: "ocomdiwa-tiktok",
-    title: "OCOMDIWA on TikTok",
-    badge: "390K views",
-    organizer: "TikTok",
-    scale: "1.9K followers · 29K likes",
-    summary: "Short videos that teach POSN computer topics.",
-    link: "https://www.tiktok.com/@ocomdiwa",
+    id: "bebras-2024",
+    title: "Bebras Computational Thinking Challenge 2024",
+    badge: "Best in School",
+    organizer: "Bebras Thailand · KMITL Information Technology",
+    scale: "Senior high school level · 96 points",
+    date: "2024",
+    summary:
+      "Top score at Dara Academy in the national challenge on computational thinking, with 96 points.",
     image: {
-      src: "/images/ocomdiwa-tiktok.jpeg",
-      alt: "The OCOMDIWA TikTok profile with pinned POSN practice-question videos",
-      position: "top",
+      src: "/images/bebras.png",
+      alt: "Bebras Thailand Best in School certificate for Meemana Kongngoen, 96 points",
+    },
+  },
+  {
+    id: "sports-day-2024",
+    title: "Sports Day 2024: Head of Esports and Cheer",
+    badge: "Won both",
+    organizer: "Dara Academy",
+    date: "2024",
+    summary:
+      "Led my house's esports team and cheer team. Both took first place.",
+    learned: [
+      "Leading a team",
+      "Working with teachers and students together",
+      "Managing time",
+      "Solving problems on the spot",
+    ],
+    image: {
+      src: "/images/sportday.png",
+      alt: "Holding the Sports Day trophy with the green team, and cheering on the field",
+      position: "50% 30%",
     },
   },
 ];

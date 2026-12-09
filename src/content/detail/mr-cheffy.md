@@ -8,7 +8,7 @@
 
 ## Key Features
 
-- **Create Recipes with AI:** Generates a brand-new recipe from your ingredients (via [Groq](https://groq.com/), with [Hugging Face](https://huggingface.co/) as an alternative), complete with a matching food photo from [Unsplash](https://unsplash.com/), cooking time, match score, and the extra ingredients you'll need.
+- **Create Recipes with AI:** Generates a brand-new recipe from your ingredients via [Groq](https://groq.com/), complete with a matching food photo from [Unsplash](https://unsplash.com/), cooking time, match score, and the extra ingredients you'll need.
 - **Weighted Recipe Matching Algorithm:** Prioritizes recipes where key ingredients (e.g., proteins, carbs) carry higher significance than common seasonings.
 - **Missing Ingredient Detection:** Clearly highlights which ingredients you still need to buy — for database recipes and AI recipes alike.
 - **Full Recipe Catalog & Instant Search:** Browse all recipes by default or match your pantry with a single click. Your ingredient list is remembered between visits.
@@ -16,7 +16,7 @@
 
 ---
 
-## 📸 Preview
+## Preview
 
 <p align="center">
   <img src="./images/mr-cheffy/demo.gif" alt="Mr. Cheffy Demo Preview" width="850" />

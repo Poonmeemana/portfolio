@@ -1,13 +1,30 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ContactBand } from "@/components/contact-band";
 import { PageHeader, Section } from "@/components/section";
-import { SkillGrid } from "@/components/skill-grid";
 import { Todo } from "@/components/todo";
-import { skills } from "@/content/skills";
+
+const education = [
+  {
+    title: "Bachelor in Computer Engineering and Digital Technology",
+    school: "Chulalongkorn University",
+    logo: "/images/education/chula.png",
+    place: "Bangkok",
+    dates: "Aug 2026 – Present",
+  },
+  {
+    title: "Student in the Institute for the Promotion of Teaching Science and Technology (IPST) Program",
+    school: "Dara Academy",
+    logo: "/images/education/dara-academy.png",
+    detail: "GPA 3.96",
+    place: "Chiang Mai",
+    dates: "May 2023 – May 2026",
+  },
+];
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Who I am, the tools I use, and how to reach me.",
+  description: "Who I am, my education, and how to reach me.",
   alternates: { canonical: "/about" },
 };
 
@@ -28,15 +45,43 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Section id="skills" title="Toolbox" icon="⚙">
-        <div className="flex flex-col gap-10">
-          {skills.map(({ group, items }) => (
-            <div key={group}>
-              <h3 className="mb-4 font-mono text-xs tracking-widest text-muted uppercase">{group}</h3>
-              <SkillGrid items={items} label={group} />
-            </div>
+      <Section id="education" title="Education" icon="◆">
+        <ol className="flex flex-col">
+          {education.map((item) => (
+            <li
+              key={item.title}
+              className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 border-b border-border py-6 first:pt-0 last:border-b-0 sm:grid-cols-[auto_1fr_auto]"
+            >
+              {/* Light tile: the school crests are dark red and pink line art. */}
+              <div className="row-span-2 flex size-14 items-center justify-center rounded-xl bg-white p-1.5 sm:row-span-1 sm:size-16">
+                <Image
+                  src={item.logo}
+                  alt={`${item.school} logo`}
+                  width={64}
+                  height={64}
+                  className="size-full object-contain"
+                />
+              </div>
+              <div>
+                <h3 className="font-display text-xl leading-tight font-bold">{item.title}</h3>
+                <p className="mt-1.5 text-muted">
+                  {item.school}
+                  {item.detail && (
+                    <>
+                      {" · "}
+                      <span className="text-text/90">{item.detail}</span>
+                    </>
+                  )}
+                </p>
+              </div>
+              <p className="text-sm text-muted sm:pt-1 sm:text-right">
+                <span className="font-mono text-xs tracking-wider text-accent uppercase">{item.dates}</span>
+                <br />
+                {item.place}
+              </p>
+            </li>
           ))}
-        </div>
+        </ol>
       </Section>
 
       <ContactBand />

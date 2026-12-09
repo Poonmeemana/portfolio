@@ -4,7 +4,9 @@ import { AchievementsGrid } from "@/components/achievements-grid";
 import { ContactBand } from "@/components/contact-band";
 import { ProjectCard } from "@/components/project-card";
 import { Section } from "@/components/section";
+import { SkillGrid } from "@/components/skill-grid";
 import { SocialLinks } from "@/components/social-links";
+import { skills } from "@/content/skills";
 import { getAchievements, getProjects } from "@/lib/content";
 import { site } from "@/lib/site";
 // Imported (not a /public path string) so the URL changes whenever the photo
@@ -76,6 +78,17 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Section id="skills" title="My skills" icon="⚙">
+        <div className="flex flex-col gap-10">
+          {skills.map(({ group, items }) => (
+            <div key={group}>
+              <h3 className="mb-4 font-mono text-xs tracking-widest text-muted uppercase">{group}</h3>
+              <SkillGrid items={items} label={group} />
+            </div>
+          ))}
+        </div>
+      </Section>
 
       <Section
         id="selected-work"

@@ -10,10 +10,17 @@ const image = z.object({
   position: z.string().optional(),
 });
 
-/** "2025-10", or just "2024" when the month isn't known. */
+/**
+ * "2025-10", or just "2024" when the month isn't known, or a range of
+ * months: "2024-03/2024-05".
+ */
+const month = String.raw`\d{4}-(0[1-9]|1[0-2])`;
 const yearOrYearMonth = z
   .string()
-  .regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, "use YYYY-MM or YYYY, e.g. 2025-10");
+  .regex(
+    new RegExp(String.raw`^(\d{4}|${month}|${month}/${month})$`),
+    "use YYYY-MM, YYYY or a range YYYY-MM/YYYY-MM, e.g. 2025-10",
+  );
 
 /** A featured project card. Cards appear in the order of the data file. */
 export const projectSchema = z.object({
