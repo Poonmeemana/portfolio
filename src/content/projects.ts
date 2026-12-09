@@ -3,6 +3,23 @@
 // `role` and `award` are only for team or competition projects.
 export const projects: unknown[] = [
   {
+    slug: "talkendar",
+    title: "Talkendar",
+    role: "Solo developer",
+    summary:
+      "A web calendar you type into: one sentence like \"dentist tmr 2pm\" becomes an event, synced both ways with iPhone Calendar, and an AI answers questions about your schedule.",
+    tags: ["Next.js", "FastAPI", "PostgreSQL", "Gemini API", "iCloud CalDAV", "TanStack"],
+    links: {
+      live: "https://talkendar.vercel.app",
+      repo: "https://github.com/Poonmeemana/talkendar",
+    },
+    image: {
+      src: "/images/talkendar.png",
+      alt: "Talkendar: typing 'call with Ann tmr 9:15' shows a preview for Thu 10 Dec, 09:15–10:15, warning it overlaps Standup",
+      position: "top",
+    },
+  },
+  {
     slug: "mr-cheffy",
     title: "Mr.cheffy",
     role: "Solo developer",
