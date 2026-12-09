@@ -1,7 +1,8 @@
 // "My skills" on the home page: tools from the projects here, plus ones
 // the owner has added.
 // `icon` is a file in /public/skills: "react" means react.svg (Devicon, MIT
-// licence); give the extension for other files, e.g. "tanstack.png". Without one, the
+// licence; gemini.svg and neon.svg are Simple Icons, CC0); give the extension
+// for other files, e.g. "tanstack.png". Without one, the
 // tile shows the name's initials. `dark` marks logos that are black or dark
 // grey, which are lightened so they show on the navy background.
 export type Skill = { name: string; icon?: string; dark?: boolean };
@@ -28,15 +29,19 @@ export const skills: { group: string; items: Skill[] }[] = [
       { name: "Python", icon: "python" },
       { name: "FastAPI", icon: "fastapi" },
       { name: "SQLAlchemy", icon: "sqlalchemy", dark: true },
+      { name: "Alembic" },
       { name: "Pydantic" },
       { name: "Node.js", icon: "nodejs" },
       { name: "Express", icon: "express", dark: true },
+      { name: "Gemini API", icon: "gemini" },
     ],
   },
   {
     group: "Databases",
     items: [
       { name: "SQL Server", icon: "microsoftsqlserver" },
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "Neon", icon: "neon" },
       { name: "MySQL", icon: "mysql", dark: true },
       { name: "MongoDB", icon: "mongodb" },
     ],
