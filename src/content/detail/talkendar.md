@@ -17,37 +17,37 @@
 
 ## Preview
 
-Phone screenshots of a demo calendar filled with made-up events. The answers are from the real Gemini model.
+Screenshots of the web app. The answers are from the real Gemini model.
 
 <table>
   <tr>
     <td>
       <b>Quick add with live preview</b><br/>
-      <img src="images/talkendar/01-quick-add.png" width="360" alt="Typing 'call with Ann tmr 9:15' shows a preview card: Thu 10 Dec, 09:15–10:15, a warning that it overlaps Standup, and a choice of three calendars" />
+      <img src="images/talkendar/01-quick-add.png" width="360" alt="Typing 'call with Ann tmr 9:15' shows a preview card: Fri 11 Dec, 09:15–10:15, a choice of three calendars, and Save" />
     </td>
     <td>
       <b>Ask instead of add</b><br/>
-      <img src="images/talkendar/03-ask-card.png" width="360" alt="Typing 'summary of December' switches the preview to an Ask Talkendar card showing 20 questions left today, with Ask and 'Add as event instead'" />
+      <img src="images/talkendar/03-ask-card.png" width="360" alt="Typing 'summary of December' switches the preview to an Ask Talkendar card showing 19 questions left today, with Ask and 'Add as event instead'" />
     </td>
   </tr>
   <tr>
     <td>
       <b>Summary of a month</b><br/>
-      <img src="images/talkendar/04-summary-answer.png" width="360" alt="Answer to 'summary of December': 39 events across 21 busy days plus 2 tasks, the most frequent events, and the all-day events" />
+      <img src="images/talkendar/04-summary-answer.png" width="360" alt="Answer to 'summary of December': each event of the month with its date and time, and a chip for each event" />
     </td>
     <td>
       <b>Free days</b><br/>
-      <img src="images/talkendar/05-free-days.png" width="360" alt="Answer to 'which days are free next week?': Sat 19 Dec and Sun 20 Dec" />
+      <img src="images/talkendar/05-free-days.png" width="360" alt="Answer to 'which days are free next week?': every day from Mon 14 Dec to Sun 20 Dec" />
     </td>
   </tr>
   <tr>
     <td>
-      <b>A change waiting for Confirm</b><br/>
-      <img src="images/talkendar/06-change-card.png" width="360" alt="Answer to 'move my dentist to 4pm': an event chip for Dentist and a card to move it from 14:00–15:00 to 16:00–17:00 on Fri 11 Dec, with Cancel and Confirm" />
+      <b>Earlier answers stay below</b><br/>
+      <img src="images/talkendar/06-earlier-answers.png" width="360" alt="Typing a new sentence keeps the last answer, 'which days are free next week?', below the preview, with 'Show 1 earlier' for older ones" />
     </td>
     <td>
       <b>Month view</b><br/>
-      <img src="images/talkendar/09-month.png" width="360" alt="December 2026 month grid with colored dots for each day's events, and today's Gym and Standup listed below" />
+      <img src="images/talkendar/09-month.png" width="360" alt="December 2026 month grid with today highlighted and each day's events shown by title" />
     </td>
   </tr>
 </table>

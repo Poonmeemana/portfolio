@@ -15,7 +15,7 @@ export const projects: unknown[] = [
     },
     image: {
       src: "/images/talkendar.png",
-      alt: "Talkendar: typing 'call with Ann tmr 9:15' shows a preview for Thu 10 Dec, 09:15–10:15, warning it overlaps Standup",
+      alt: "Talkendar: typing 'call with Ann tmr 9:15' shows a preview for Fri 11 Dec, 09:15–10:15, with a choice of calendars and Save",
       position: "top",
     },
   },
