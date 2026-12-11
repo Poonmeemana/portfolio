@@ -43,8 +43,7 @@ export const projects: unknown[] = [
       "Tracks stock with a ledger of every change and reports low stock, inventory value and best sellers. Business rules run as SQL Server stored procedures.",
     role: "Solo developer",
     tags: ["Next.js", "FastAPI", "SQL Server", "TanStack"],
-    // Update after renaming the repository to inventory-system.
-    links: { repo: "https://github.com/Poonmeemana/fastapi" },
+    links: { repo: "https://github.com/Poonmeemana/inventory-system" },
     image: {
       src: "/images/inventory-system.png",
       alt: "Inventory System dashboard: product count, stock value and low-stock alerts above a product table",
