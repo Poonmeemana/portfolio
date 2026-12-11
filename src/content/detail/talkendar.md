@@ -51,3 +51,11 @@ Screenshots of the web app. The answers are from the real Gemini model.
     </td>
   </tr>
 </table>
+
+---
+
+## More in the README
+
+- [How it works](https://github.com/Poonmeemana/talkendar#how-it-works): architecture diagram, the three paths (quick add, sync, ask), and a step-by-step diagram of an AI change waiting for Confirm.
+- [Tests](https://github.com/Poonmeemana/talkendar#tests): 429 automated tests (261 pytest, 168 Vitest), how they run offline, and what each test file covers.
+- [Run it locally](https://github.com/Poonmeemana/talkendar#run-it-locally): setup steps and environment variables.

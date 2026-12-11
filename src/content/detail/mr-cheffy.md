@@ -59,3 +59,11 @@
     </td>
   </tr>
 </table>
+
+---
+
+## More in the README
+
+- [Architecture](https://github.com/Poonmeemana/Mr.cheffy#%EF%B8%8F-architecture): diagram of the React app, Express API, MongoDB and AI services, with the job of each layer and the request flows.
+- [The matching algorithm](https://github.com/Poonmeemana/Mr.cheffy#the-matching-algorithm): how the weighted match score and missing ingredients are calculated.
+- [How "Create with AI" works](https://github.com/Poonmeemana/Mr.cheffy#how-create-with-ai-works): from your ingredients to a checked recipe with a photo.
