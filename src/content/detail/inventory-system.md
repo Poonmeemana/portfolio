@@ -31,6 +31,14 @@
 
 - A server-rendered page (`/catalog`) with a category filter, stock status badges, Open Graph tags and schema.org JSON-LD for SEO.
 
+**AI assistant access (MCP server)**
+
+- An MCP server lets AI assistants such as Claude search products, check stock and run the three reports.
+- The assistant can't change stock directly. It first makes a plan that shows the stock before and after and changes nothing; only after the user confirms does it commit the plan. A commit is refused if the plan was already used, belongs to someone else, is over 10 minutes old, or the stock changed after the plan was made.
+- Viewer, clerk and manager roles: a role never sees the tools it isn't allowed to use.
+- Every call is written to an audit log with who made it, the arguments and the outcome.
+- Changes go through the same stored procedures as the web app, so the row locking and stock ledger still apply. 23 tests cover the plan and commit rules, the roles and the audit log.
+
 ---
 
 ## Preview

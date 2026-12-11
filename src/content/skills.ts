@@ -33,7 +33,14 @@ export const skills: { group: string; items: Skill[] }[] = [
       { name: "Pydantic" },
       { name: "Node.js", icon: "nodejs" },
       { name: "Express", icon: "express", dark: true },
+    ],
+  },
+  {
+    group: "AI",
+    items: [
       { name: "Gemini API", icon: "gemini" },
+      { name: "MCP" },
+      { name: "Claude Code" },
     ],
   },
   {
@@ -51,6 +58,7 @@ export const skills: { group: string; items: Skill[] }[] = [
     items: [
       { name: "Git", icon: "git" },
       { name: "GitHub", icon: "github", dark: true },
+      { name: "Docker", icon: "docker" },
       { name: "Postman", icon: "postman" },
       { name: "Vercel", icon: "vercel", dark: true },
       { name: "Netlify", icon: "netlify" },

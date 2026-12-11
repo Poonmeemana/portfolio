@@ -40,9 +40,9 @@ export const projects: unknown[] = [
     slug: "inventory-system",
     title: "Inventory System",
     summary:
-      "Tracks stock with a ledger of every change and reports low stock, inventory value and best sellers. Business rules run as SQL Server stored procedures.",
+      "Tracks stock with a ledger of every change, with SQL Server stored procedures enforcing the rules. An MCP server lets AI assistants read stock and propose changes you confirm.",
     role: "Solo developer",
-    tags: ["Next.js", "FastAPI", "SQL Server", "TanStack"],
+    tags: ["Next.js", "FastAPI", "SQL Server", "MCP", "TanStack"],
     links: { repo: "https://github.com/Poonmeemana/inventory-system" },
     image: {
       src: "/images/inventory-system.png",
