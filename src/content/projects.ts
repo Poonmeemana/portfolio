@@ -43,7 +43,10 @@ export const projects: unknown[] = [
       "Tracks stock with a ledger of every change, with SQL Server stored procedures enforcing the rules. An MCP server lets AI assistants read stock and propose changes you confirm.",
     role: "Solo developer",
     tags: ["Next.js", "FastAPI", "SQL Server", "MCP", "TanStack"],
-    links: { repo: "https://github.com/Poonmeemana/inventory-system" },
+    links: {
+      repo: "https://github.com/Poonmeemana/inventory-system",
+      live: "https://inventory-system-t93q.vercel.app",
+    },
     image: {
       src: "/images/inventory-system.png",
       alt: "Inventory System dashboard: product count, stock value and low-stock alerts above a product table",
