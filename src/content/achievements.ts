@@ -187,7 +187,7 @@ export const achievements: unknown[] = [
     badge: "Rank 61 / 68,686",
     organizer: "BorntoDev",
     scale: "61st of 68,686 participants",
-    date: "2025-03",
+    date: "2025-05",
     summary: "Programming practice in C++ and Python on BorntoDev's DevLab.",
     image: {
       src: "/images/devlab.png",
