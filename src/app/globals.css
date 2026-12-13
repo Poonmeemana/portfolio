@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/* Tailwind v4 gives buttons the default arrow; anything clickable gets the hand. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+}
+
 /*
   Design tokens. Dark only for now; a light theme can be added later by
   overriding these variables under a [data-theme="light"] selector.

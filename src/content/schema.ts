@@ -61,7 +61,10 @@ export const achievementSchema = z.object({
   /** If set, the details dialog links to that project's card. */
   projectSlug: z.string().optional(),
   link: z.url().optional(),
+  /** The cover photo on the card. */
   image: image.optional(),
+  /** More photos, shown after the cover when the photo is clicked. */
+  images: z.array(image).default([]),
 });
 
 export type Project = z.infer<typeof projectSchema>;

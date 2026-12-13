@@ -3,6 +3,25 @@
 // Rules: a `badge` only for a real result; `date` left out when unknown.
 export const achievements: unknown[] = [
   {
+    id: "posn-camp-2",
+    title: "POSN Computer Olympiad, Camp 2",
+    badge: "Camp 2",
+    organizer: "POSN · Chiang Mai University",
+    date: "2025-03",
+    summary:
+      "Algorithms and data structures in C++. I missed the Camp 2 cut the first time, studied for a year, and made it.",
+    learned: [
+      "Camp 1 (Oct 2023): C/C++ fundamentals: arrays, pointers, strings, sorting, structs, recursion, linked lists, stacks and queues",
+      "Camp 2 (Mar–Apr 2025): Big-O, the STL, graphs, shortest paths, dynamic programming, divide and conquer",
+      "Breaking a problem down before writing code",
+    ],
+    image: {
+      src: "/images/posn-camp-2.png",
+      alt: "Students working on laptops at POSN Computer Olympiad Camp 2",
+      position: "50% 45%",
+    },
+  },  
+  {
     id: "coding-thailand-2025",
     title: "National Coding & AI Competition 2025",
     badge: "Honorable Mention",
@@ -31,25 +50,6 @@ export const achievements: unknown[] = [
       src: "/images/young-ios-developer.png",
       alt: "Students coding on laptops at the Young iOS Developer Hackathon",
       position: "50% 30%",
-    },
-  },
-  {
-    id: "posn-camp-2",
-    title: "POSN Computer Olympiad, Camp 2",
-    badge: "Camp 2",
-    organizer: "POSN · Chiang Mai University",
-    date: "2025-03",
-    summary:
-      "Algorithms and data structures in C++. I missed the Camp 2 cut the first time, studied for a year, and made it.",
-    learned: [
-      "Camp 1 (Oct 2023): C/C++ fundamentals: arrays, pointers, strings, sorting, structs, recursion, linked lists, stacks and queues",
-      "Camp 2 (Mar–Apr 2025): Big-O, the STL, graphs, shortest paths, dynamic programming, divide and conquer",
-      "Breaking a problem down before writing code",
-    ],
-    image: {
-      src: "/images/posn-camp-2.png",
-      alt: "Students working on laptops at POSN Computer Olympiad Camp 2",
-      position: "50% 45%",
     },
   },
   {

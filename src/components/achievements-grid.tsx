@@ -3,7 +3,7 @@ import type { Achievement } from "@/content/schema";
 import { getDetailHtml } from "@/lib/detail";
 import { Badge } from "./badge";
 import { DetailBody } from "./detail-body";
-import { Media } from "./media";
+import { PhotoViewer } from "./photo-viewer";
 import { ReadMore } from "./read-more";
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -45,13 +45,14 @@ export function AchievementsGrid({ items }: { items: Achievement[] }) {
       {items.map((item) => {
         const detail = getDetailHtml(item.id);
         const meta = metaLine(item);
+        const photos = item.image ? [item.image, ...item.images] : item.images;
         return (
           <li
             key={item.id}
             className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition duration-200 hover:-translate-y-1 hover:border-accent/70"
           >
-            <Media
-              image={item.image}
+            <PhotoViewer
+              photos={photos}
               title={item.title}
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               className="aspect-[16/10]"
@@ -69,7 +70,7 @@ export function AchievementsGrid({ items }: { items: Achievement[] }) {
                   badge={item.badge}
                   meta={meta}
                   cover={
-                    <Media image={item.image} title={item.title} sizes="52rem" className="aspect-[16/8]" />
+                    <PhotoViewer photos={photos} title={item.title} sizes="52rem" className="aspect-[16/8]" />
                   }
                 >
                   {detail ? (
