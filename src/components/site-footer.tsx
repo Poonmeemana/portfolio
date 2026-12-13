@@ -1,9 +1,11 @@
+import { cacheLife } from "next/cache";
 import { site } from "@/lib/site";
 import { SocialLinks } from "./social-links";
 
 // Cached so the page can be prerendered; the year refreshes on each deploy.
 async function buildYear() {
   "use cache";
+  cacheLife("max"); // without this, every page would be rebuilt every 15 minutes
   return new Date().getFullYear();
 }
 

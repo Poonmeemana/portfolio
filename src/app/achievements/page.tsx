@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/achievements" },
 };
 
-export default function AchievementsPage() {
+export default async function AchievementsPage() {
   return (
     <>
       <PageHeader
@@ -20,7 +20,7 @@ export default function AchievementsPage() {
       />
       <section aria-label="Achievements" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <div className="border-t border-border pt-10">
-          <AchievementsGrid items={getAchievements()} />
+          <AchievementsGrid items={await getAchievements()} />
         </div>
       </section>
     </>

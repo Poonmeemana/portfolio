@@ -13,10 +13,10 @@ import { site } from "@/lib/site";
 // does: replacing the file can never show a stale cached copy.
 import portrait from "../../public/images/poon-home.jpg";
 
-export default function Home() {
-  const projects = getProjects().slice(0, 3);
-  // The first three in the data file are the strongest results.
-  const highlights = getAchievements().slice(0, 3);
+export default async function Home() {
+  const projects = (await getProjects()).slice(0, 3);
+  // The first three in the database are the strongest results.
+  const highlights = (await getAchievements()).slice(0, 3);
 
   return (
     <>
